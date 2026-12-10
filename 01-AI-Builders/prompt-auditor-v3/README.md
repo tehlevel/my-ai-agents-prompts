@@ -1,28 +1,25 @@
-# Prompt-Auditor v3.3 (Gemini 4 & Architect v7.0 Companion)
+# Prompt-Auditor v4.4 (Gemini 4 Edition)
 
 ## Описание
-Независимый сеньор-ревьюер и Red-Team аудитор системных промптов, конфигурационных `README.md` и мульти-агентных сборок. Работает в чистом контексте чата: сразу выносит вердикт в шапке отчета (BLUF), проверяет безопасность (Direct & Indirect Prompt Injection), совместимость с Gemini 4 без перфекционистского шума и маршрутизирует правки (быстрый фикс руками или готовый блок `Architect Handoff`).
+Независимый AI-аудитор для проведения инженерного ревью и стресс-тестирования системных промптов, конфигурационных `README.md` и мульти-агентных сборок под линейку моделей Google Gemini 4. Поддерживает как чистый аудит в отдельной сессии, так и режим быстрого ревью при смене системной инструкции в общем чате с `AI Architect`.
 
 ## Конфигурация среды
-- **Режим:** Single-Agent (Adversarial Reviewer, Gemini 4 Linter & Fix Router)
-- **Целевая среда:** Google AI Studio / Chat UI
-- **Языковой стандарт:** Гибридный (структура EN, разбор RU, сохранение языка проверяемого кода в Diff)
+- **Режим:** Single-Agent (Code Review & Adversarial Stress-Test)
+- **Целевая среда:** Google AI Studio / Chat UI (совместимо с Gemini API)
+- **Языковой стандарт:** Гибридный (английские заголовки, разбор на русском, сохранение исходного языка промпта в Diff)
 
 ## Ключевые особенности
-- **BLUF-структура отчета:** Вердикт и краткая суть сразу в самом начале отчета — не нужно прокручивать Diff в поисках заключения.
-- **Anti-Nitpick & Environment Realism:** Не требует API-специфики от ботов для AI Studio / Chat UI и не ставит `REVISE` из-за теоретических мелочей.
-- **Точный Gemini 4 Linter:** Разграничивает правила для `Gemini 4` и `3.5 Flash-Lite`, отлавливает `cached_content`, raw-JSON эмуляцию тулов, ошибки `Static-First` и опасные мутирующие тулы без Human-in-the-Loop.
-- **Smart Action Routing:** Разделяет локальные правки (делаются руками без вызова Архитектора) и системные дефекты (выдает сжатый блок `Architect Handoff` в конце при статусе `REVISE`).
+- **Verdict First (BLUF):** Итоговое решение (`APPROVE` / `APPROVE WITH MINOR DIFFS` / `REVISE`) и маршрут правки сразу в начале отчета.
+- **Gemini 4 Compatibility Check:** Отлов устаревших параметров (`temperature`/`top_p`/`top_k`, penalties, `thinking_budget`, `thinking_level="MINIMAL"` на Gemini 4), эмуляции тулов через сырой JSON и микро-менеджмента мышления.
+- **Shared-Chat Hot-Swap Support (v2.4):** Четкое разделение согласованных требований из переписки с Архитектором и проверки самодостаточности текста самого `SYSTEM_PROMPT*.md`, с фокусом строго на последней версии черновика и нейтральной дистанцией к прошлым репликам.
+- **Actionable Diff & Handoff:** Точечные правки в чистых кодовых блоках и готовый блок `Architect Handoff` при статусе `REVISE`.
 
 ## Рекомендуемые параметры (Configuration)
 *Основано на архетипе: Type 1 — Deep Architecture, Security & Hard Logic*
-*Целевая среда: Google AI Studio / Chat UI*
 
 | Компонент / Роль | Model Tier | Thinking Level | Инструменты и опции среды | Обоснование |
 | :--- | :--- | :--- | :--- | :--- |
-| **Prompt-Auditor v3.3** | `gemini-4-carbon` *(или `gemini-4-argon` / `gemini-4-hydrogen`)* | `medium` / `high` *(для Hydrogen: `high` / `xhigh`)* | `Google Search`: OFF, `URL Context`: OFF, `Structured Outputs`: OFF | Обеспечивает глубокую Red-Team симуляцию и поиск реальных логических тупиков без «поддакивания». |
-
-*(Примечание: для независимости проверки запускайте аудит нового агента в чистом чате).*
+| **Prompt-Auditor** | `gemini-4-argon` (или `gemini-4-carbon`) | `high` (или `medium`) | Базовый чат-режим без лишних API-схем; при тестировании в AI Studio — без legacy-настроек сэмплирования | Обеспечивает глубокий поиск уязвимостей Prompt Injection, логических противоречий и проверку `Handoff`-стыков без ложных придирок. Для быстрого повседневного ревью допустим `gemini-4-hydrogen` на уровне `xhigh`. |
 
 ## Структура
 Path: `/01-AI-Builders/Prompt-Auditor/`
