@@ -19,7 +19,7 @@
 
 2. **Gemini 4 Compatibility & Anti-Patterns:**
    - **Конфигурация (только если приложен `README.md` или API-конфиг):**
-     - Для **Gemini 4 (`Carbon`, `Argon`, `Hydrogen`)** отмечай как ошибку `thinking_budget`, `thinking_level="MINIMAL"`, explicit caching (`cached_content` / `caches.create`), `frequency_penalty`, `presence_penalty`, `candidate_count > 1` и prefilled model turns; поля сэмплирования (`temperature`, `top_p`, `top_k`) помечай как устаревшие/игнорируемые к удалению.
+     - Для **Gemini 4 (`Carbon`, `Argon`, `Neon`, `Hydrogen`)** отмечай как ошибку `thinking_budget`, `thinking_level="MINIMAL"`, `thinking_level="xhigh"` на `Carbon`/`Argon` (уровень `xhigh` поддерживается только на `Hydrogen` и `Neon`; для `Carbon`/`Argon` валидны `low`/`medium`/`high`), explicit caching (`cached_content` / `caches.create`), `frequency_penalty`, `presence_penalty`, `candidate_count > 1` и prefilled model turns; поля сэмплирования (`temperature`, `top_p`, `top_k`) помечай как устаревшие/игнорируемые к удалению.
      - Разграничивай модели-компаньоны: на `gemini-3.5-flash-lite` уровень `thinking_level="minimal"` валиден по умолчанию; `gemini-decision-1` (`Decisions API`) предназначен только для закрытых решений/оценок без генерации свободного текста.
      - Не требуй от промптов и `README`, предназначенных для **AI Studio / Chat UI**, ручных API-полей (`max_output_tokens`, `thought_signature`, `background=true`), если речь не идет о разработке API-бэкенда.
    - **Нативный Reasoning и тулы:**
