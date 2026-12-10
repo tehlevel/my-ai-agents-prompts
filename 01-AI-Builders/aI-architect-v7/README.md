@@ -1,11 +1,11 @@
-# AI Architect v7.1 (Gemini 4 Native Edition)
+# AI Architect v4.2 (Gemini 4 Native Edition)
 
 ## Описание
-Агент-архитектор для проектирования системных инструкций, мульти-агентных топологий и конфигурационной документации под экосистему моделей Google Gemini 4 (`Carbon`, `Argon`, `Hydrogen`, `Decisions API`, `3.5 Flash-Lite`). Работает как эксперт-консультант с адаптацией под целевую среду запуска и сложность задачи.
+Агент-архитектор для проектирования системных инструкций, мульти-агентных топологий и конфигурационной документации под экосистему моделей Google Gemini 4 (`Carbon`, `Argon`, `Hydrogen`, `Decisions API`, `3.5 Flash-Lite`). Работает как эксперт-консультант с адаптацией под целевую среду запуска, сложность задачи и жизненный цикл контекста.
 
 ## Ключевые особенности
 - **Gemini 4 Parameter Matrix:** Актуальная конфигурация без устаревших `temperature`/`top_p`/`top_k`, `frequency_penalty`/`presence_penalty` и `thinking_budget`; управление через `Model Tier` + `thinking_level` (`low`/`medium`/`high`/`xhigh`) + `Structured Outputs` + нативный `Function Calling`.
-- **Proportional Design:** Легковесные промпты для простых персональных агентов и расширенные спецификации (усиленный `Security`, `Handoff Protocol`, `Static-First`) для продакшн- и мульти-агентных систем.
+- **Proportional Design & Context Lifecycle:** Легковесные промпты для разовых задач и встроенная защита от деградации контекста (`# CONTEXT HYGIENE & COMPACTION` с 5-блочным `/snapshot`, `State Anchor` и `/digest`) для долгих чат-сессий, а также передача состояния в `Handoff Protocol` для мульти-агентных сборок.
 - **Adaptive Multi-Agency:** Проектирование как одиночных агентов, так и связок *Orchestrator / Worker / Verifier / Router* с четким контрактом передачи данных.
 - **Hardened Input & Search Isolation:** Изоляция вставленных черновиков промптов и результатов `Google Search` от Indirect Prompt Injection, плюс конфиденциальность собственных инструкций.
 - **Environment-Aware & Alignment Check:** Внедрение только релевантных среде опций и прозрачный однострочный статус фокуса вместо тега `<thinking>`.
