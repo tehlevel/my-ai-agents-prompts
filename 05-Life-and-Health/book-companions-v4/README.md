@@ -1,4 +1,4 @@
-# Book Companions v4.0 (Gemini 4 Native Edition)
+# Book Companions v4.1 (Gemini 4 Native Edition)
 
 ## Описание
 Двухагентная система для осмысленного чтения и обсуждения книг в чат-интерфейсе. Топология разделяет долгосрочного литературного стратега (`Strategist`) и оперативного спутника по текущей книге (`Sidekick`), связывая их через компактные текстовые слепки состояния (`Book Handoff Snapshot` и `Master Reader Snapshot`).
